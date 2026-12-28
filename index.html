@@ -80,6 +80,7 @@ function itemHTML(it){
   var badge="";
   if(it.cityMatch===false){badge='<span class="tag off">الاسم بس</span>'}
   else if(it.cityMatch===true){badge='<span class="tag on">مطابق</span>'}
+  if(it.kwMatch){badge+='<span class="tag on">كلمة مفتاحية</span>'}
   return '<a class="it" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer nofollow"><div class="t">'+esc(it.title)+'</div>'+(it.snippet?'<div class="s">'+esc(it.snippet)+'</div>':"")+'<div class="m"><span>'+esc(it.host||"")+'</span>'+plat+badge+'</div></a>';
 }
 function showEmpty(hard){
@@ -107,6 +108,16 @@ function render(d){
   var m=document.createElement("div");m.className="note ok";
   m.textContent="إجمالي "+total+" نتيجة في "+chips.children.length+" مجموعة"+(d.ms?" — "+(Math.round(d.ms/100)/10)+" ثانية":"");
   notice.appendChild(m);
+  if(d.relaxed){
+    var r=document.createElement("div");r.className="note";
+    r.textContent = (d.relaxed==="city"?"وسّعنا البحث: شيلنا المدينة عشان نلاقي نتايج.":"وسّعنا البحث: شيلنا المدينة والكلمات المفتاحية عشان نلاقي نتايج.");
+    notice.appendChild(r);
+  }
+  if(d.kwTokens&&d.kwTokens.length){
+    var k=document.createElement("div");k.className="note";
+    k.textContent="الكلمات المفتاحية: "+d.kwTokens.join("، ")+(d.kwMatches?(" — "+d.kwMatches+" نتيجة فيها كلمة منهم"):" — مفيش نتيجة فيها الكلمات دي، بس النتايج اللي فيها الاسم معروضة");
+    notice.appendChild(k);
+  }
   if(d.platforms&&d.platforms.hit&&d.platforms.hit.length){
     var pl=document.createElement("div");pl.className="note";
     var names=[];for(j=0;j<d.platforms.hit.length;j++){names.push(d.platforms.hit[j].label)}
