@@ -67,7 +67,7 @@ footer{color:#6d7b98;font-size:12.5px;text-align:center;padding:0 18px 18px;line
 <footer>المعلومات دي منشورة علنًا على النت وبتتجمّع من محركات البحث والمصادر العامة. الأداة ما بتعرّفش هوية حد من صورة، وما بتبنيش ملف شخصي. لو صاحب الاسم عايز حاجة تتشال، ده بيتظبط من المصدر نفسه.</footer>
 <script>
 (function(){
-var API="https://name-search.bazon-113.workers.dev/api/search";
+var API="https://bazon-name-search-api.vercel.app/api/search";
 var GL={pages:"صفحات",social:"سوشيال ومهني",news:"أخبار",business:"أعمال وأدلة",forums:"منتديات"};
 var ORDER=["pages","social","news","business","forums"];
 function $(id){return document.getElementById(id)}
@@ -143,7 +143,7 @@ function start(){
       render(d);
     } else if(xhr.status===0){
       clearAll();
-      notice.innerHTML='<div class="note bad">مش قادر أوصل للسيرفر. لو النت شغال، جرّب تفتح الرابط ده في تاب جديد: <a href="https://name-search.bazon-113.workers.dev/ping" style="color:#9ec1ff">اختبار الاتصال</a></div>';
+      notice.innerHTML='<div class="note bad">مش قادر أوصل للسيرفر. لو النت شغال، جرّب تفتح الرابط ده في تاب جديد: <a href="https://bazon-name-search-api.vercel.app/api/ping" style="color:#9ec1ff">اختبار الاتصال</a></div>';
       showEmpty(true);
     } else {
       clearAll();
