@@ -163,8 +163,11 @@ function start(){
       showEmpty(true);
     } else {
       clearAll();
-      notice.innerHTML='<div class="note bad">السيرفر رد بكود '+xhr.status+'. جرّب تاني بعد شوية.</div>';
-      showEmpty(true);
+      var msg="";
+      try{var e=JSON.parse(xhr.responseText); if(e&&e.error) msg=e.error}catch(e2){}
+      if(!msg) msg = (xhr.status===429?"وصلت للحد المسموح من البحوث. جرّب بعد شوية.":"السيرفر رد بكود "+xhr.status+". جرّب تاني بعد شوية.");
+      notice.innerHTML='<div class="note bad">'+esc(msg)+'</div>';
+      showEmpty(xhr.status!==429 && xhr.status!==403);
     }
   };
   xhr.ontimeout=function(){finish();clearAll();notice.innerHTML='<div class="note bad">الطلب خد وقت أطول من اللازم. جرّب تاني.</div>';showEmpty(true)};
