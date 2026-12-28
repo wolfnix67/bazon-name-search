@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1220">
+<title>دوّر على اسم</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#0d1220;color:#e8eefc;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+header{background:#0d1220;border-bottom:1px solid #26304a;padding:12px 14px 10px}
+h1{margin:0 0 2px;font-size:20px}
+.sub{margin:0 0 10px;color:#9aa8c4;font-size:13.5px;line-height:1.5}
+label{display:block;font-size:13.5px;color:#9aa8c4;margin:8px 0 5px}
+input{width:100%;height:56px;padding:0 14px;font-size:18px;font-family:inherit;color:#e8eefc;background:#1c2438;border:1.5px solid #26304a;border-radius:14px;outline:none}
+input:focus{border-color:#3b82f6}
+button{width:100%;height:60px;margin-top:12px;font-size:19px;font-weight:700;font-family:inherit;color:#fff;background:#3b82f6;border:0;border-radius:16px;cursor:pointer}
+button[disabled]{opacity:.55}
+.chips{margin-top:11px}
+.chip{display:inline-block;font-size:12.5px;color:#9aa8c4;background:#161d2e;border:1px solid #26304a;border-radius:999px;padding:5px 10px;margin:0 0 7px 7px}
+.chip b{color:#e8eefc;font-weight:400}
+main{padding:14px 14px 40px}
+.note{background:#161d2e;border:1px solid #26304a;border-right:4px solid #f59e0b;border-radius:12px;padding:11px 13px;font-size:14px;margin-bottom:12px;color:#ffd9a1}
+.note.bad{border-right-color:#ef4444;color:#ffc9c9}
+.note.ok{border-right-color:#22c55e;color:#bfe9d0}
+.empty{background:#161d2e;border:1px solid #26304a;border-radius:16px;padding:26px 18px;text-align:center}
+.empty h2{margin:0 0 8px;font-size:19px}
+.empty p{margin:6px 0;color:#9aa8c4;font-size:14.5px}
+.grp{margin-bottom:16px}
+.grp h3{margin:0 0 8px;font-size:15px;color:#9aa8c4;font-weight:600}
+.cnt{background:#1c2438;border:1px solid #26304a;border-radius:999px;padding:1px 9px;font-size:12.5px;color:#e8eefc}
+.it{display:block;background:#161d2e;border:1px solid #26304a;border-radius:14px;padding:12px 14px;margin-bottom:9px;text-decoration:none;color:inherit}
+.it .t{font-size:16.5px;font-weight:700;line-height:1.45;margin-bottom:4px;color:#eaf1ff}
+.it .s{font-size:14px;color:#9aa8c4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .m{margin-top:8px;font-size:12px;color:#7f8dab}
+.tag{border:1px solid #26304a;border-radius:999px;padding:1px 8px;font-size:11.5px;color:#9aa8c4;margin-left:6px}
+.tag.off{color:#ffb4b4;border-color:#5a2b2b}
+.tag.on{color:#a7f3c9;border-color:#2b5a3d}
+footer{color:#6d7b98;font-size:12.5px;text-align:center;padding:0 18px 18px;line-height:1.7}
+.credit{text-align:center;font-size:11.5px;color:#4d5872;padding:0 0 10px}
+.hint{font-size:13px;color:#7f8dab;margin:6px 4px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>دوّر على اسم</h1>
+<p class="sub">بحث في الويب والأخبار والموسوعات والحسابات العامة في صفحة واحدة. بيعرض اللي منشور علنًا بس.</p>
+<form id="f" action="#" method="get">
+<label for="q">الاسم</label>
+<input id="q" name="q" placeholder="مثال : اي اسم راجل" required>
+<div class="hint">محمود الشريف</div>
+<label for="city">المدينة أو البلد (اختياري)</label>
+<input id="city" name="city" placeholder="مثال: المنوفية">
+<label for="kw">كلمات مفتاحية (اختياري)</label>
+<input id="kw" name="kw" placeholder="مثال : عمل، مدرس، هواية، الرسم">
+<label for="phone">رقم تليفون (اختياري)</label>
+<input id="phone" name="phone" inputmode="tel" placeholder="مثال : 01012345678">
+<button id="go" type="submit">دوّر</button>
+</form>
+<div id="chips" class="chips"></div>
+</header>
+<main>
+<div id="notice"></div>
+<div id="main"></div>
+<div id="empty" style="display:none"></div>
+</main>
+<div class="credit">Made_with : Ebrahim"H"</div>
+<footer>المعلومات دي منشورة علنًا على النت وبتتجمّع من محركات البحث والمصادر العامة. الأداة ما بتعرّفش هوية حد من صورة، وما بتبنيش ملف شخصي. لو صاحب الاسم عايز حاجة تتشال، ده بيتظبط من المصدر نفسه.</footer>
+<script>
+(function(){
+var API="https://name-search.bazon-113.workers.dev/api/search";
+var GL={pages:"صفحات",social:"سوشيال ومهني",news:"أخبار",business:"أعمال وأدلة",forums:"منتديات"};
+var ORDER=["pages","social","news","business","forums"];
+function $(id){return document.getElementById(id)}
+var f=$("f"),qi=$("q"),ci=$("city"),kwi=$("kw"),phi=$("phone"),go=$("go"),chips=$("chips"),notice=$("notice"),mainEl=$("main"),emptyEl=$("empty");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function clearAll(){mainEl.innerHTML="";notice.innerHTML="";chips.innerHTML="";emptyEl.style.display="none";emptyEl.innerHTML=""}
+function chip(id,label,n){var el=document.createElement("span");el.className="chip";el.innerHTML=esc(label)+" <b>("+n+")</b>";chips.appendChild(el)}
+function itemHTML(it){
+  var plat=it.platform?'<span class="tag">'+esc(it.platform)+'</span>':"";
+  var badge="";
+  if(it.cityMatch===false){badge='<span class="tag off">الاسم بس</span>'}
+  else if(it.cityMatch===true){badge='<span class="tag on">مطابق</span>'}
+  return '<a class="it" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer nofollow"><div class="t">'+esc(it.title)+'</div>'+(it.snippet?'<div class="s">'+esc(it.snippet)+'</div>':"")+'<div class="m"><span>'+esc(it.host||"")+'</span>'+plat+badge+'</div></a>';
+}
+function showEmpty(hard){
+  emptyEl.style.display="block";
+  emptyEl.className="empty";
+  emptyEl.innerHTML='<h2>مفيش نتايج ظاهرة</h2><p>'+(hard?'محرك البحث رفض الطلب أو مش متاح دلوقتي. جرّب تاني بعد شوية.':'مفيش حاجة منشورة علنًا بالاسم ده في المصادر اللي بنبحث فيها.')+'</p><p>جرّب تكتب الاسم بطريقة تانية (بالهاء أو التاء المربوطة) أو زوّد المدينة.</p>';
+}
+function render(d){
+  clearAll();
+  if(!d||!d.groups){showEmpty(true);return}
+  var total=0,g,i,j,it,sec,cnt;
+  for(i=0;i<ORDER.length;i++){
+    g=ORDER[i];
+    var items=[];
+    for(j=0;j<d.groups.length;j++){ if(d.groups[j].id===g){ items=d.groups[j].items||[]; } }
+    if(!items.length) continue;
+    sec=document.createElement("section");sec.className="grp";
+    sec.innerHTML='<h3>'+esc(GL[g]||g)+' <span class="cnt">'+items.length+'</span></h3>';
+    for(j=0;j<items.length;j++){ sec.innerHTML+=itemHTML(items[j]); }
+    mainEl.appendChild(sec);
+    total+=items.length;
+    chip(g,GL[g]||g,items.length);
+  }
+  if(!total){showEmpty(false);return}
+  var m=document.createElement("div");m.className="note ok";
+  m.textContent="إجمالي "+total+" نتيجة في "+chips.children.length+" مجموعة"+(d.ms?" — "+(Math.round(d.ms/100)/10)+" ثانية":"");
+  notice.appendChild(m);
+  if(d.platforms&&d.platforms.hit&&d.platforms.hit.length){
+    var pl=document.createElement("div");pl.className="note";
+    var names=[];for(j=0;j<d.platforms.hit.length;j++){names.push(d.platforms.hit[j].label)}
+    pl.textContent="سوشيال: اتفحصت "+d.platforms.checked+" منصة، ظهر منها "+names.length+" ("+names.join("، ")+")";
+    notice.appendChild(pl);
+  }
+  if(d.errors&&d.errors.length){
+    var e=document.createElement("div");e.className="note bad";
+    var parts=[];for(j=0;j<d.errors.length;j++){parts.push(d.errors[j].source+" ("+d.errors[j].msg+")")}
+    e.textContent="مصادر رفضت الطلب: "+parts.join(" · ");
+    notice.appendChild(e);
+  }
+}
+function start(){
+  var q=(qi.value||"").replace(/^\s+|\s+$/g,"");
+  if(!q){qi.focus();return}
+  clearAll();
+  go.disabled=true;go.textContent="بيدوّر…";
+  var url=API+"?q="+encodeURIComponent(q)
+    +"&city="+encodeURIComponent((ci.value||"").replace(/^\s+|\s+$/g,""))
+    +"&kw="+encodeURIComponent((kwi.value||"").replace(/^\s+|\s+$/g,""))
+    +"&phone="+encodeURIComponent((phi.value||"").replace(/^\s+|\s+$/g,""));
+  var done=false;
+  function finish(){ if(!done){done=true;go.disabled=false;go.textContent="دوّر"} }
+  var xhr=new XMLHttpRequest();
+  xhr.open("GET",url,true);
+  xhr.timeout=45000;
+  xhr.onreadystatechange=function(){
+    if(xhr.readyState!==4) return;
+    finish();
+    if(xhr.status===200){
+      var d=null;
+      try{d=JSON.parse(xhr.responseText)}catch(e){d=null}
+      render(d);
+    } else if(xhr.status===0){
+      clearAll();
+      notice.innerHTML='<div class="note bad">مش قادر أوصل للسيرفر. لو النت شغال، جرّب تفتح الرابط ده في تاب جديد: <a href="https://name-search.bazon-113.workers.dev/ping" style="color:#9ec1ff">اختبار الاتصال</a></div>';
+      showEmpty(true);
+    } else {
+      clearAll();
+      notice.innerHTML='<div class="note bad">السيرفر رد بكود '+xhr.status+'. جرّب تاني بعد شوية.</div>';
+      showEmpty(true);
+    }
+  };
+  xhr.ontimeout=function(){finish();clearAll();notice.innerHTML='<div class="note bad">الطلب خد وقت أطول من اللازم. جرّب تاني.</div>';showEmpty(true)};
+  try{xhr.send(null)}catch(e){finish();clearAll();notice.innerHTML='<div class="note bad">المتصفح منع الطلب. جرّب تفتح الصفحة من متصفح تاني.</div>';showEmpty(true)}
+}
+f.onsubmit=function(ev){ if(ev&&ev.preventDefault)ev.preventDefault(); start(); return false };
+try{
+  var P=new URLSearchParams(location.search);
+  if(P.get("q"))qi.value=P.get("q");
+  if(P.get("city"))ci.value=P.get("city");
+  if(P.get("kw"))kwi.value=P.get("kw");
+  if(P.get("phone"))phi.value=P.get("phone");
+  if(P.get("q")||P.get("phone")) start();
+}catch(e){}
+})();
+</script>
+<noscript><div style="background:#3b1d1d;color:#ffd9d9;padding:12px 14px;font-size:15px;text-align:center">الجافاسكريبت مقفول في المتصفح، فالبحث مش هيشتغل هنا. فعّله وجرّب تاني.</div></noscript>
+</body></html>
